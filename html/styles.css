@@ -1,0 +1,236 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff8e8;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.cookie-container {
+  width: 250px;
+  height: 250px;
+  perspective: 1000px;
+  cursor: pointer;
+  z-index: 100;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.cookie {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+}
+
+.cookie.flipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Frente */
+.front {
+  background: #c98a4a;
+  box-shadow: inset -15px -15px 0 rgba(0, 0, 0, 0.08);
+}
+
+.chip {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #5a3825;
+  border-radius: 50%;
+}
+
+.back {
+  background: #ffb6c1;
+  transform: rotateY(180deg);
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  color: #8b004f;
+  font-weight: bold;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* Estilos para las fotos Polaroid */
+.photos-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.polaroid {
+  position: absolute;
+  width: 100px;
+  height: 130px;
+  background: white;
+  padding: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: scale(0) rotate(0deg);
+  animation: popIn 0.6s ease-out forwards;
+  pointer-events: auto;
+}
+
+.polaroid:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.polaroid:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.polaroid:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.polaroid:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.polaroid:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--rotation));
+  }
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 80px;
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  overflow: hidden;
+}
+
+.polaroid-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid-label {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 10px;
+  color: #333;
+  font-family: 'Marker Felt', 'Comic Sans MS', cursive;
+  line-height: 1.2;
+}
+
+/* Confeti */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cookie-container {
+    width: 200px;
+    height: 200px;
+  }
+
+  .chip {
+    width: 14px;
+    height: 14px;
+  }
+
+  .back {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+  }
+
+  .polaroid {
+    width: 80px;
+    height: 105px;
+    padding: 5px;
+  }
+
+  .polaroid-img {
+    height: 65px;
+  }
+
+  .polaroid-label {
+    margin-top: 4px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+
+  .cookie-container {
+    width: 160px;
+    height: 160px;
+  }
+
+  .chip {
+    width: 12px;
+    height: 12px;
+  }
+
+  .back {
+    padding: 15px;
+    font-size: 1rem;
+  }
+
+  .polaroid {
+    width: 70px;
+    height: 95px;
+    padding: 4px;
+  }
+
+  .polaroid-img {
+    height: 55px;
+  }
+
+  .polaroid-label {
+    margin-top: 3px;
+    font-size: 7px;
+  }
+}
