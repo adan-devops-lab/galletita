@@ -1,4 +1,3 @@
-let confettiActive = false;
 let photosActive = false;
 
 function flipCookie() {
@@ -6,10 +5,7 @@ function flipCookie() {
   cookie.classList.toggle("flipped");
 
   if (cookie.classList.contains("flipped")) {
-    if (!confettiActive) {
-      launchConfetti();
-      confettiActive = true;
-    }
+    launchConfetti();
     if (!photosActive) {
       showPhotos();
       photosActive = true;
@@ -20,49 +16,75 @@ function flipCookie() {
   }
 }
 
+const MAX_PHOTOS = 5;
+
+function shuffle(array) {
+  const result = array.slice();
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+function getAssetImages() {
+  return shuffle(ASSET_IMAGES);
+}
+
+function getRandomPhrases(count) {
+  return shuffle(PHRASES).slice(0, count);
+}
+
 function showPhotos() {
   const container = document.getElementById("photos-container");
-  const photos = [
-    { src: "../assets/1.png", label: "Recuerdo 1" },
-    { src: "../assets/2.png", label: "Recuerdo 2" },
-    { src: "../assets/3.png", label: "Recuerdo 3" },
-    { src: "../assets/4.png", label: "Recuerdo 4" },
-    { src: "../assets/1.png", label: "¡Te quiero!" },
-  ];
+
+  let imageNames = getAssetImages();
+
+  if (imageNames.length === 0) return;
+
+  imageNames = imageNames.slice(0, MAX_PHOTOS);
+
+  const phrases = getRandomPhrases(imageNames.length);
 
   const radius = getResponsiveRadius();
+  const count = imageNames.length;
+  const angleStep = 360 / count;
+  const baseAngle = Math.random() * 360;
 
-  for (let i = 0; i < 5; i++) {
+  imageNames.forEach((name, i) => {
     const polaroid = document.createElement("div");
     polaroid.className = "polaroid";
 
-    // Distribuir 5 fotos evitando 180° (atrás)
-    // Ángulos: 0°, 72°, 144°, 216°, 288° (omitiendo 180°)
-    const angle = (i * 72) * (Math.PI / 180);
+    const angle = (i * angleStep + baseAngle) * (Math.PI / 180);
     const x = Math.cos(angle) * radius;
     const y = Math.sin(angle) * radius;
-    const rotation = (i * 72 - 20) + (Math.random() * 40 - 20);
+    const rotation = (i * angleStep - 20) + (Math.random() * 40 - 20);
 
     polaroid.style.left = `calc(50% + ${x}px)`;
     polaroid.style.top = `calc(50% + ${y}px)`;
     polaroid.style.transform = `translate(-50%, -50%) scale(0) rotate(0deg)`;
     polaroid.style.setProperty("--rotation", `${rotation}deg`);
+    polaroid.style.animationDelay = `${0.1 + i * 0.1}s`;
+
+    const label_text = phrases[i] || `Recuerdo ${i + 1}`;
 
     const img = document.createElement("div");
     img.className = "polaroid-img";
     const imgElement = document.createElement("img");
-    imgElement.src = photos[i].src;
-    imgElement.alt = photos[i].label;
+    imgElement.src = `../assets/${name}`;
+    imgElement.alt = label_text;
     img.appendChild(imgElement);
 
     const label = document.createElement("div");
     label.className = "polaroid-label";
-    label.textContent = photos[i].label;
+    label.textContent = label_text;
 
     polaroid.appendChild(img);
     polaroid.appendChild(label);
     container.appendChild(polaroid);
-  }
+  });
 }
 
 function getResponsiveRadius() {
