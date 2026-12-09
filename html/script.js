@@ -92,8 +92,8 @@ function getResponsiveRadius() {
   const height = window.innerHeight;
   
   // Tamaños de las polaroids
-  const polaroidWidth = 100;
-  const polaroidHeight = 130;
+  const polaroidWidth = 130;
+  const polaroidHeight = 165;
   
   // Margen de seguridad desde el borde
   const margin = 20;

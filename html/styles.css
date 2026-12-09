@@ -92,8 +92,8 @@ body {
 
 .polaroid {
   position: absolute;
-  width: 100px;
-  height: 130px;
+  width: 130px;
+  height: 165px;
   background: white;
   padding: 6px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -132,7 +132,7 @@ body {
 
 .polaroid-img {
   width: 100%;
-  height: 80px;
+  height: 100px;
   background: #e0e0e0;
   display: flex;
   align-items: center;
@@ -184,13 +184,13 @@ body {
   }
 
   .polaroid {
-    width: 80px;
-    height: 105px;
+    width: 100px;
+    height: 130px;
     padding: 5px;
   }
 
   .polaroid-img {
-    height: 65px;
+    height: 82px;
   }
 
   .polaroid-label {
@@ -220,13 +220,13 @@ body {
   }
 
   .polaroid {
-    width: 70px;
-    height: 95px;
+    width: 90px;
+    height: 115px;
     padding: 4px;
   }
 
   .polaroid-img {
-    height: 55px;
+    height: 70px;
   }
 
   .polaroid-label {
