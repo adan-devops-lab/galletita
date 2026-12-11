@@ -94,6 +94,8 @@ body {
   position: absolute;
   width: 130px;
   height: 165px;
+  margin-left: -65px;
+  margin-top: -82px;
   background: white;
   padding: 6px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -186,6 +188,8 @@ body {
   .polaroid {
     width: 100px;
     height: 130px;
+    margin-left: -50px;
+    margin-top: -65px;
     padding: 5px;
   }
 
@@ -199,7 +203,13 @@ body {
   }
 }
 
+/* Móvil (iPhone 393x852, Samsung, etc.) */
 @media (max-width: 480px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+  }
+
   .container {
     padding: 10px;
   }
@@ -216,21 +226,32 @@ body {
 
   .back {
     padding: 15px;
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
 
   .polaroid {
-    width: 90px;
-    height: 115px;
-    padding: 4px;
+    --w: min(150px, 40vw);
+    width: var(--w);
+    height: calc(var(--w) * 1.35);
+    margin-left: calc(var(--w) / -2);
+    margin-top: calc(var(--w) * -0.675);
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
   }
 
   .polaroid-img {
-    height: 70px;
+    height: auto;
+    flex: 1;
   }
 
   .polaroid-label {
-    margin-top: 3px;
-    font-size: 7px;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.25;
+    min-height: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }

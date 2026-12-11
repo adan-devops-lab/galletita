@@ -17,6 +17,13 @@ function flipCookie() {
 }
 
 const MAX_PHOTOS = 5;
+// Posiciones [x%, y%] del centro de cada foto en móvil
+const MOBILE_SLOTS = [
+  [28, 15],
+  [72, 29],
+  [28, 71],
+  [72, 85],
+];
 
 function shuffle(array) {
   const result = array.slice();
@@ -44,11 +51,12 @@ function showPhotos() {
 
   if (imageNames.length === 0) return;
 
-  imageNames = imageNames.slice(0, MAX_PHOTOS);
+  const mobile = window.matchMedia("(max-width: 480px)").matches;
+  imageNames = imageNames.slice(0, mobile ? MOBILE_SLOTS.length : MAX_PHOTOS);
 
   const phrases = getRandomPhrases(imageNames.length);
 
-  const radius = getResponsiveRadius();
+  const radius = mobile ? null : getResponsiveRadius();
   const count = imageNames.length;
   const angleStep = 360 / count;
   const baseAngle = Math.random() * 360;
@@ -57,15 +65,23 @@ function showPhotos() {
     const polaroid = document.createElement("div");
     polaroid.className = "polaroid";
 
-    const angle = (i * angleStep + baseAngle) * (Math.PI / 180);
-    const x = Math.cos(angle) * radius;
-    const y = Math.sin(angle) * radius;
-    const rotation = (i * angleStep - 20) + (Math.random() * 40 - 20);
+    if (mobile) {
+      // Fotos grandes en zigzag arriba y abajo de la galleta (vertical)
+      const [sx, sy] = MOBILE_SLOTS[i];
+      polaroid.style.left = `${sx}%`;
+      polaroid.style.top = `${sy}%`;
+      polaroid.style.setProperty("--rotation", `${Math.random() * 12 - 6}deg`);
+    } else {
+      const angle = (i * angleStep + baseAngle) * (Math.PI / 180);
+      const x = Math.cos(angle) * radius.x;
+      const y = Math.sin(angle) * radius.y;
+      const rotation = (i * angleStep - 20) + (Math.random() * 40 - 20);
 
-    polaroid.style.left = `calc(50% + ${x}px)`;
-    polaroid.style.top = `calc(50% + ${y}px)`;
-    polaroid.style.transform = `translate(-50%, -50%) scale(0) rotate(0deg)`;
-    polaroid.style.setProperty("--rotation", `${rotation}deg`);
+      polaroid.style.left = `calc(50% + ${x}px)`;
+      polaroid.style.top = `calc(50% + ${y}px)`;
+      polaroid.style.transform = `translate(-50%, -50%) scale(0) rotate(0deg)`;
+      polaroid.style.setProperty("--rotation", `${rotation}deg`);
+    }
     polaroid.style.animationDelay = `${0.1 + i * 0.1}s`;
 
     const label_text = phrases[i] || `Recuerdo ${i + 1}`;
@@ -90,29 +106,17 @@ function showPhotos() {
 function getResponsiveRadius() {
   const width = window.innerWidth;
   const height = window.innerHeight;
-  
-  // Tamaños de las polaroids
-  const polaroidWidth = 130;
-  const polaroidHeight = 165;
-  
-  // Margen de seguridad desde el borde
-  const margin = 20;
-  
-  // Radio MÍNIMO para evitar colisiones con la galleta
-  // Necesitamos suficiente espacio para que ni siquiera las esquinas de las polaroids
-  // se superpongan con la galleta (que tiene 250px de diámetro, 125px de radio)
-  // Sumamos distancia + diagonal de polaroid = 260px
-  const minRadius = 260;
-  
-  // Calcular radio máximo basado en viewport
-  const maxRadiusX = (width / 2) - (polaroidWidth / 2) - margin;
-  const maxRadiusY = (height / 2) - (polaroidHeight / 2) - margin;
-  
-  // Usar el radio más pequeño para asegurar que todo quepa
-  const maxRadius = Math.min(maxRadiusX, maxRadiusY);
-  
-  // Clamp entre minRadius y maxRadius
-  return Math.max(minRadius, Math.min(maxRadius, 270));
+
+  const small = width <= 768;
+  const polaroidWidth = small ? 100 : 130;
+  const polaroidHeight = small ? 130 : 165;
+  const margin = 25;
+
+  // Radios elípticos para que ninguna foto salga de la pantalla
+  return {
+    x: Math.max(0, width / 2 - polaroidWidth / 2 - margin),
+    y: Math.max(0, height / 2 - polaroidHeight / 2 - margin),
+  };
 }
 
 
